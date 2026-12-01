@@ -1,0 +1,89 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Lab6Avalonia.MainWindow"
+        Title="Лабораторная работа № 6 — Спецтехника (MachineContainer)"
+        Width="920" Height="580"
+        MinWidth="800" MinHeight="500">
+  <Grid ColumnDefinitions="340,*" Margin="16" ColumnSpacing="16">
+    <!-- Левая панель: добавление объекта -->
+    <Border Grid.Column="0" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Padding="14">
+      <StackPanel Spacing="10">
+        <TextBlock Text="Добавить спецмашину" FontSize="18" FontWeight="SemiBold"/>
+
+        <TextBlock Text="Класс машины:"/>
+        <ComboBox x:Name="ClassComboBox" HorizontalAlignment="Stretch" SelectedIndex="0" SelectionChanged="ClassComboBox_SelectionChanged">
+          <ComboBoxItem Content="Ambulance (Скорая помощь)"/>
+          <ComboBoxItem Content="FireTruck (Пожарная машина)"/>
+          <ComboBoxItem Content="FireLadderTruck (Автолестница)"/>
+          <ComboBoxItem Content="PoliceCar (Полицейская машина)"/>
+        </ComboBox>
+
+        <TextBlock Text="Название (Name):"/>
+        <TextBox x:Name="NameTextBox" Watermark="Например: Скорая-1"/>
+
+        <TextBlock Text="Номер (Number):"/>
+        <TextBox x:Name="NumberTextBox" Watermark="Например: А123ВС"/>
+
+        <TextBlock Text="Грузоподъёмность (LoadCapacity):"/>
+        <TextBox x:Name="LoadCapacityTextBox" Watermark="Например: 2.5"/>
+
+        <TextBlock Text="Экипаж (CrewSize):"/>
+        <TextBox x:Name="CrewSizeTextBox" Watermark="Например: 3"/>
+
+        <TextBlock x:Name="ExtraLabel" Text="Вместимость пациентов (PatientCapacity):"/>
+        <TextBox x:Name="ExtraTextBox" Watermark="Например: 2"/>
+
+        <Button Content="Добавить в коллекцию" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                Click="AddButton_Click" Margin="0,6,0,0"/>
+
+        <TextBlock x:Name="StatusTextBlock" TextWrapping="Wrap" Foreground="#2B6CB0" FontSize="12"/>
+      </StackPanel>
+    </Border>
+
+    <!-- Правая панель: конструктор запросов и вывод -->
+    <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="12">
+      <Border Grid.Row="0" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Padding="14">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Конструктор запросов (на делегатах)" FontSize="18" FontWeight="SemiBold"/>
+
+          <Grid ColumnDefinitions="*,*,*,Auto" ColumnSpacing="8">
+            <StackPanel Grid.Column="0" Spacing="4">
+              <TextBlock Text="Поле:"/>
+              <ComboBox x:Name="FieldComboBox" HorizontalAlignment="Stretch" SelectedIndex="0" SelectionChanged="FieldComboBox_SelectionChanged">
+                <ComboBoxItem Content="Name"/>
+                <ComboBoxItem Content="Number"/>
+                <ComboBoxItem Content="LoadCapacity"/>
+                <ComboBoxItem Content="CrewSize"/>
+              </ComboBox>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Spacing="4">
+              <TextBlock Text="Знак:"/>
+              <ComboBox x:Name="OperatorComboBox" HorizontalAlignment="Stretch" SelectedIndex="3">
+                <ComboBoxItem Content="="/>
+                <ComboBoxItem Content="&gt;"/>
+                <ComboBoxItem Content="&lt;"/>
+                <ComboBoxItem Content="все"/>
+              </ComboBox>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Spacing="4">
+              <TextBlock Text="Значение (из коллекции):"/>
+              <ComboBox x:Name="ValueComboBox" HorizontalAlignment="Stretch"/>
+            </StackPanel>
+
+            <Button Grid.Column="3" Content="Выполнить запрос" VerticalAlignment="Bottom"
+                    Click="QueryButton_Click"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Padding="14">
+        <Grid RowDefinitions="Auto,*" RowSpacing="8">
+          <TextBlock x:Name="ResultsHeaderTextBlock" Grid.Row="0" Text="Результаты (0):" FontSize="15" FontWeight="SemiBold"/>
+          <ListBox x:Name="ResultsListBox" Grid.Row="1"/>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

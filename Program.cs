@@ -2,6 +2,8 @@ using System;
 using System.IO;
 using System.Collections;
 using System.Collections.Generic;
+using Avalonia;
+using ListLib;
 using SpecialMachineApp;
 
 namespace SpecialMachineApp
@@ -9,6 +11,44 @@ namespace SpecialMachineApp
     class Program
     {
         static void Main(string[] args)
+        {
+            Console.WriteLine("Выберите режим запуска:");
+            Console.WriteLine("1 - Консольная часть (Лабораторная работа № 4)");
+            Console.WriteLine("2 - Консольная часть (Лабораторная работа № 5: ListLib)");
+            Console.WriteLine("3 - Графический интерфейс (Лабораторная работа № 6: Avalonia UI)");
+            Console.Write("Ваш выбор (1/2/3): ");
+
+            string choice = Console.ReadLine()?.Trim() ?? "3";
+            switch (choice)
+            {
+                case "1":
+                    RunLab4Console(args);
+                    break;
+                case "2":
+                    RunLab5Console();
+                    break;
+                case "3":
+                    AppBuilder.Configure<Lab6Avalonia.App>()
+                        .UsePlatformDetect()
+                        .WithInterFont()
+                        .LogToTrace()
+                        .StartWithClassicDesktopLifetime(args);
+                    break;
+                default:
+                    Console.WriteLine("Неизвестный выбор.");
+                    break;
+            }
+        }
+
+        static void RunLab5Console()
+        {
+            var numbers = new ListLib<int>(new[] { 42, 7, 19, 3, 25, 7 });
+            Console.WriteLine("Исходный список чисел: " + string.Join(", ", numbers));
+            numbers.Sort(Comparer<int>.Default);
+            Console.WriteLine("После сортировки по возрастанию: " + string.Join(", ", numbers));
+        }
+
+        static void RunLab4Console(string[] args)
         {
             string path = Path.Combine(AppContext.BaseDirectory, "input.txt");
             if (args.Length > 0)

@@ -4,11 +4,38 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
+    <Nullable>disable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="ListLib\**" />
+    <Compile Remove="ListLib.Tests\**" />
+    <Compile Remove="WorkWithLib\**" />
+    <Compile Remove="Lab6Avalonia\obj\**" />
+    <Compile Remove="Lab6Avalonia\bin\**" />
+    <Compile Remove="Lab6Avalonia\Program.cs" />
+    <None Remove="ListLib\**" />
+    <None Remove="ListLib.Tests\**" />
+    <None Remove="WorkWithLib\**" />
+    <None Remove="Lab6Avalonia\obj\**" />
+    <None Remove="Lab6Avalonia\bin\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Update="input.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent2" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="ListLib">
+      <HintPath>ListLib\ListLib\bin\Debug\net9.0\ListLib.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
 </Project>
